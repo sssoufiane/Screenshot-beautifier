@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>Screenshot Beautifier - Free Online Tool to Beautify Screenshots | Add Frames & Backgrounds</title>
+    <meta name="title" content="Screenshot Beautifier - Free Online Tool to Beautify Screenshots | Add Frames & Backgrounds">
+    <meta name="description" content="Transform your screenshots into stunning visuals instantly! Add macOS/Windows frames, beautiful backgrounds, shadows & effects. Free online screenshot editor - no signup required.">
+    <meta name="keywords" content="screenshot beautifier, screenshot editor, add frame to screenshot, beautify screenshot, screenshot tool, mockup generator, browser frame, macOS frame, Windows frame, screenshot backgrounds, free screenshot tool, online screenshot editor">
+    <meta name="author" content="Screenshot Beautifier">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://screenshotbeautifier.com/">
+    <meta property="og:title" content="Screenshot Beautifier - Make Your Screenshots Stunning">
+    <meta property="og:description" content="Free online tool to add frames, backgrounds, and effects to your screenshots. Perfect for content creators, designers, and developers.">
+    <meta property="og:image" content="https://screenshotbeautifier.com/og-image.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://screenshotbeautifier.com/">
+    <meta property="twitter:title" content="Screenshot Beautifier - Make Your Screenshots Stunning">
+    <meta property="twitter:description" content="Free online tool to add frames, backgrounds, and effects to your screenshots instantly.">
+    <meta property="twitter:image" content="https://screenshotbeautifier.com/twitter-image.png">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://screenshotbeautifier.com/">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Screenshot Beautifier",
+      "description": "Free online tool to beautify screenshots with frames, backgrounds, and professional effects",
+      "url": "https://screenshotbeautifier.com",
+      "applicationCategory": "DesignApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript"
+    }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #0a0a0a, #1a1a2e);
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            padding: 40px 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.8); }
+        }
+        
+        .header {
+            max-width: 1400px;
+            margin: 0 auto 60px;
+            text-align: center;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 8px 20px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 50px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        
+        .badge-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        h1 {
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 800;
+            margin: 0 0 20px 0;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff, #a8b3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        
+        .container.has-image {
+            grid-template-columns: 350px 1fr;
+        }
+        
+        .controls-panel {
+            display: none;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 20px;
+        }
+        
+        .controls-panel.visible {
+            display: block;
+        }
+        
+        .control-group {
+            margin-bottom: 28px;
+        }
+        
+        .control-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .control-label-flex {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .control-value {
+            color: #667eea;
+            font-family: 'Space Mono', monospace;
+        }
+        
+        .frame-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .frame-btn {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .frame-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .frame-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 1px solid rgba(102, 126, 234, 0.5);
+        }
+        
+        .bg-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        
+        .bg-btn {
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .bg-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .bg-btn.active {
+            border: 3px solid #fff;
+        }
+        
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.5);
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.5);
+        }
+        
+        .download-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .download-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .upload-zone {
+            background: rgba(255, 255, 255, 0.03);
+            border: 3px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            padding: 80px 40px;
+            text-align: center;
+            cursor: pointer;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .upload-zone:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+        
+        .upload-zone.dragging {
+            background: rgba(102, 126, 234, 0.1);
+            border: 3px dashed #667eea;
+        }
+        
+        .upload-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .preview-area {
+            display: none;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        
+        .preview-area.visible {
+            display: block;
+        }
+        
+        #canvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+        
+        .new-upload-btn {
+            margin-top: 30px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .new-upload-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .footer p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container.has-image {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls-panel {
+                position: static;
+            }
+
+            h1 {
+                font-size: 36px !important;
+            }
+
+            .header {
+                margin-bottom: 40px;
+            }
+
+            body {
+                padding: 20px 15px;
+            }
+
+            .upload-zone {
+                padding: 60px 20px;
+                min-height: 400px;
+            }
+
+            .bg-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .frame-buttons {
+                flex-direction: column;
+            }
+
+            .frame-btn {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="badge">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <span class="badge-text">Screenshot Beautifier</span>
+        </div>
+        
+        <h1>Make Your Screenshots<br>Absolutely Stunning</h1>
+        
+        <p class="subtitle">Add browser frames, beautiful backgrounds, and professional polish in seconds</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container" id="mainContainer">
+        <!-- Controls Panel -->
+        <div class="controls-panel" id="controlsPanel">
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 24px;">Customize</h3>
+
+            <!-- Frame Style -->
+            <div class="control-group">
+                <label class="control-label">Frame Style</label>
+                <div class="frame-buttons">
+                    <button class="frame-btn active" data-frame="macos">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        <span style="font-size: 11px;">macOS</span>
+                    </button>
+                    <button class="frame-btn" data-frame="windows">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        </svg>
+                        <span style="font-size: 11px;">Windows</span>
+                    </button>
+                    <button class="frame-btn" data-frame="none">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                        </svg>
+                        <span style="font-size: 11px;">None</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Background -->
+            <div class="control-group">
+                <label class="control-label">Background</label>
+                <div class="bg-grid" id="bgGrid"></div>
+            </div>
+
+            <!-- Padding -->
+            <div class="control-group">
+                <label class="control-label control-label-flex">
+                    <span>Padding</span>
+                    <span class="control-value" id="paddingValue">60px</span>
+                </label>
+                <input type="range" id="paddingSlider" min="0" max="150" value="60">
+            </div>
+
+            <!-- Shadow -->
+            <div class="control-group">
+                <label class="control-label control-label-flex">
+                    <span>Shadow</span>
+                    <span class="control-value" id="shadowValue">40px</span>
+                </label>
+                <input type="range" id="shadowSlider" min="0" max="100" value="40">
+            </div>
+
+            <!-- Border Radius -->
+            <div class="control-group">
+                <label class="control-label control-label-flex">
+                    <span>Corners</span>
+                    <span class="control-value" id="radiusValue">12px</span>
+                </label>
+                <input type="range" id="radiusSlider" min="0" max="50" value="12">
+            </div>
+
+            <!-- Download Button -->
+            <button class="download-btn" id="downloadBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Image
+            </button>
+
+            <!-- Copy to Clipboard Button -->
+            <button class="download-btn" id="copyBtn" style="background: rgba(255, 255, 255, 0.1); animation: none; margin-top: 10px;">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy to Clipboard
+            </button>
+
+            <!-- Quick Presets -->
+            <div class="control-group" style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <label class="control-label">Quick Presets</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <button class="frame-btn" onclick="applyPreset('minimal')" style="font-size: 12px;">
+                        Minimal
+                    </button>
+                    <button class="frame-btn" onclick="applyPreset('modern')" style="font-size: 12px;">
+                        Modern
+                    </button>
+                    <button class="frame-btn" onclick="applyPreset('bold')" style="font-size: 12px;">
+                        Bold
+                    </button>
+                    <button class="frame-btn" onclick="applyPreset('classic')" style="font-size: 12px;">
+                        Classic
+                    </button>
+                </div>
+            </div>
+
+            <!-- Keyboard Shortcuts -->
+            <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.02); border-radius: 12px; font-size: 11px; color: rgba(255,255,255,0.5);">
+                <div style="font-weight: 600; margin-bottom: 8px; color: rgba(255,255,255,0.7);">Keyboard Shortcuts</div>
+                <div><kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">D</kbd> Download</div>
+                <div><kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">C</kbd> Copy</div>
+                <div><kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">R</kbd> Reset</div>
+            </div>
+        </div>
+
+        <!-- Upload/Preview Area -->
+        <div>
+            <!-- Upload Zone -->
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                
+                <h2 style="font-size: 28px; font-weight: 700; margin-bottom: 12px;">Drop your screenshot here</h2>
+                
+                <p style="font-size: 16px; color: rgba(255, 255, 255, 0.5); margin-bottom: 24px;">or click to browse files</p>
+                
+                <div style="display: inline-block; padding: 12px 30px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; font-size: 14px; color: rgba(255, 255, 255, 0.6); font-family: 'Space Mono', monospace;">
+                    PNG, JPG, or GIF
+                </div>
+                
+                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            </div>
+
+            <!-- Preview Area -->
+            <div class="preview-area" id="previewArea">
+                <canvas id="canvas"></canvas>
+                <button class="new-upload-btn" id="newUploadBtn">Upload New Screenshot</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEO Features Section -->
+    <section style="max-width: 1200px; margin: 60px auto 0; padding: 60px 20px; border-top: 1px solid rgba(255,255,255,0.05);">
+        <h2 style="font-size: 32px; font-weight: 700; text-align: center; margin-bottom: 40px; background: linear-gradient(135deg, #ffffff, #a8b3ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Professional Screenshot Editor Features
+        </h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 60px;">
+            <div style="background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px; color: #667eea;">🎨 Beautiful Backgrounds</h3>
+                <p style="font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6;">Choose from stunning gradients, solid colors, and mesh patterns to make your screenshots stand out</p>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px; color: #667eea;">🖼️ Browser Frames</h3>
+                <p style="font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6;">Add realistic macOS or Windows browser frames for professional mockups</p>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px; color: #667eea;">⚡ Instant Results</h3>
+                <p style="font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6;">See changes in real-time as you adjust padding, shadows, and corners</p>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px; color: #667eea;">📋 Copy to Clipboard</h3>
+                <p style="font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6;">One-click copy to paste directly into your presentations or docs</p>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px; color: #667eea;">🎯 Quick Presets</h3>
+                <p style="font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6;">Apply professional styles instantly with our curated presets</p>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+                <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 12px; color: #667eea;">🔒 100% Private</h3>
+                <p style="font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6;">All processing happens in your browser - your images never leave your device</p>
+            </div>
+        </div>
+
+        <!-- FAQ Section for SEO -->
+        <div style="margin-top: 60px;">
+            <h2 style="font-size: 28px; font-weight: 700; text-align: center; margin-bottom: 40px;">Frequently Asked Questions</h2>
+            
+            <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+                <details style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">
+                    <summary style="font-weight: 600; font-size: 16px; margin-bottom: 10px;">How do I add a frame to my screenshot?</summary>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.6; padding-left: 10px;">Simply upload your screenshot, then select from macOS, Windows, or frameless options in the controls panel. The frame will be applied instantly!</p>
+                </details>
+                
+                <details style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">
+                    <summary style="font-weight: 600; font-size: 16px; margin-bottom: 10px;">Is this screenshot beautifier free?</summary>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.6; padding-left: 10px;">Yes! Screenshot Beautifier is completely free to use with no signup required. All features are available without any limitations.</p>
+                </details>
+                
+                <details style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">
+                    <summary style="font-weight: 600; font-size: 16px; margin-bottom: 10px;">Are my screenshots uploaded to a server?</summary>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.6; padding-left: 10px;">No! All image processing happens directly in your browser using HTML5 Canvas. Your screenshots never leave your device, ensuring complete privacy.</p>
+                </details>
+                
+                <details style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">
+                    <summary style="font-weight: 600; font-size: 16px; margin-bottom: 10px;">What image formats are supported?</summary>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.6; padding-left: 10px;">You can upload PNG, JPG, JPEG, and GIF files. The output is always a high-quality PNG file perfect for sharing.</p>
+                </details>
+                
+                <details style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">
+                    <summary style="font-weight: 600; font-size: 16px; margin-bottom: 10px;">Can I use this for commercial projects?</summary>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.6; padding-left: 10px;">Absolutely! Feel free to use the beautified screenshots in your portfolios, presentations, social media, websites, and any commercial projects.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // State
+        let currentImage = null;
+        let frameStyle = 'macos';
+        let background = 'gradient1';
+        let padding = 60;
+        let shadow = 40;
+        let borderRadius = 12;
+
+        // Background styles
+        const backgrounds = {
+            gradient1: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            gradient2: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            gradient3: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+            gradient4: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+            gradient5: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+            gradient6: 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+            gradient7: 'linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%)',
+            gradient8: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+            gradient9: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
+            mesh: 'mesh-gradient',
+            solid1: '#1a1a2e',
+            solid2: '#ffffff',
+            solid3: '#0f0f0f'
+        };
+
+        // Elements
+        const uploadZone = document.getElementById('uploadZone');
+        const previewArea = document.getElementById('previewArea');
+        const controlsPanel = document.getElementById('controlsPanel');
+        const mainContainer = document.getElementById('mainContainer');
+        const fileInput = document.getElementById('fileInput');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const bgGrid = document.getElementById('bgGrid');
+
+        // Create background buttons
+        Object.keys(backgrounds).forEach((bg, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'bg-btn' + (index === 0 ? ' active' : '');
+            
+            // Handle mesh gradient display
+            if (backgrounds[bg] === 'mesh-gradient') {
+                btn.style.background = 'linear-gradient(135deg, #ff9a8b 0%, #4facfe 30%, #ffecd2 60%, #a18cd1 100%)';
+            } else {
+                btn.style.background = backgrounds[bg];
+            }
+            
+            btn.dataset.bg = bg;
+            btn.onclick = () => {
+                document.querySelectorAll('.bg-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                background = bg;
+                renderImage();
+            };
+            bgGrid.appendChild(btn);
+        });
+
+        // Frame buttons
+        document.querySelectorAll('.frame-btn').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.frame-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                frameStyle = btn.dataset.frame;
+                renderImage();
+            };
+        });
+
+        // Sliders
+        const paddingSlider = document.getElementById('paddingSlider');
+        const shadowSlider = document.getElementById('shadowSlider');
+        const radiusSlider = document.getElementById('radiusSlider');
+        const paddingValue = document.getElementById('paddingValue');
+        const shadowValue = document.getElementById('shadowValue');
+        const radiusValue = document.getElementById('radiusValue');
+
+        paddingSlider.oninput = (e) => {
+            padding = parseInt(e.target.value);
+            paddingValue.textContent = padding + 'px';
+            renderImage();
+        };
+
+        shadowSlider.oninput = (e) => {
+            shadow = parseInt(e.target.value);
+            shadowValue.textContent = shadow + 'px';
+            renderImage();
+        };
+
+        radiusSlider.oninput = (e) => {
+            borderRadius = parseInt(e.target.value);
+            radiusValue.textContent = borderRadius + 'px';
+            renderImage();
+        };
+
+        // File handling
+        function handleImageUpload(file) {
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        currentImage = img;
+                        uploadZone.style.display = 'none';
+                        previewArea.classList.add('visible');
+                        controlsPanel.classList.add('visible');
+                        mainContainer.classList.add('has-image');
+                        renderImage();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Upload zone interactions
+        uploadZone.onclick = () => fileInput.click();
+        
+        uploadZone.ondragover = (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragging');
+        };
+        
+        uploadZone.ondragleave = () => {
+            uploadZone.classList.remove('dragging');
+        };
+        
+        uploadZone.ondrop = (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragging');
+            const file = e.dataTransfer.files[0];
+            handleImageUpload(file);
+        };
+
+        fileInput.onchange = (e) => {
+            handleImageUpload(e.target.files[0]);
+        };
+
+        // New upload button
+        document.getElementById('newUploadBtn').onclick = () => {
+            currentImage = null;
+            uploadZone.style.display = 'flex';
+            previewArea.classList.remove('visible');
+            controlsPanel.classList.remove('visible');
+            mainContainer.classList.remove('has-image');
+            fileInput.value = '';
+        };
+
+        // Download button
+        document.getElementById('downloadBtn').onclick = () => {
+            const link = document.createElement('a');
+            link.download = `beautified-${Date.now()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+
+        // Copy to clipboard button
+        document.getElementById('copyBtn').onclick = async () => {
+            try {
+                const blob = await new Promise(resolve => canvas.toBlob(resolve));
+                await navigator.clipboard.write([
+                    new ClipboardItem({ 'image/png': blob })
+                ]);
+                
+                // Show feedback
+                const btn = document.getElementById('copyBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!';
+                btn.style.background = 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'rgba(255, 255, 255, 0.1)';
+                }, 2000);
+            } catch (err) {
+                alert('Failed to copy to clipboard. Please use the download button instead.');
+            }
+        };
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (!currentImage) return;
+            
+            // Ignore if user is typing in an input
+            if (e.target.tagName === 'INPUT') return;
+            
+            switch(e.key.toLowerCase()) {
+                case 'd':
+                    document.getElementById('downloadBtn').click();
+                    break;
+                case 'c':
+                    document.getElementById('copyBtn').click();
+                    break;
+                case 'r':
+                    resetSettings();
+                    break;
+            }
+        });
+
+        // Preset functions
+        function applyPreset(preset) {
+            switch(preset) {
+                case 'minimal':
+                    padding = 40;
+                    shadow = 20;
+                    borderRadius = 8;
+                    frameStyle = 'none';
+                    background = 'solid2';
+                    break;
+                case 'modern':
+                    padding = 80;
+                    shadow = 60;
+                    borderRadius = 16;
+                    frameStyle = 'macos';
+                    background = 'gradient1';
+                    break;
+                case 'bold':
+                    padding = 100;
+                    shadow = 80;
+                    borderRadius = 24;
+                    frameStyle = 'none';
+                    background = 'gradient2';
+                    break;
+                case 'classic':
+                    padding = 60;
+                    shadow = 40;
+                    borderRadius = 12;
+                    frameStyle = 'macos';
+                    background = 'gradient6';
+                    break;
+            }
+            updateUIFromState();
+            renderImage();
+        }
+
+        function resetSettings() {
+            padding = 60;
+            shadow = 40;
+            borderRadius = 12;
+            frameStyle = 'macos';
+            background = 'gradient1';
+            updateUIFromState();
+            renderImage();
+        }
+
+        function updateUIFromState() {
+            paddingSlider.value = padding;
+            paddingValue.textContent = padding + 'px';
+            shadowSlider.value = shadow;
+            shadowValue.textContent = shadow + 'px';
+            radiusSlider.value = borderRadius;
+            radiusValue.textContent = borderRadius + 'px';
+            
+            document.querySelectorAll('.frame-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.frame === frameStyle);
+            });
+            
+            document.querySelectorAll('.bg-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.bg === background);
+            });
+        }
+
+        // Render image on canvas
+        function renderImage() {
+            if (!currentImage) return;
+
+            const img = currentImage;
+            const maxWidth = 1200;
+            const scale = Math.min(1, maxWidth / img.width);
+            const scaledWidth = img.width * scale;
+            const scaledHeight = img.height * scale;
+
+            const totalPadding = padding * 2;
+            const frameHeight = frameStyle !== 'none' ? 40 : 0;
+            
+            canvas.width = scaledWidth + totalPadding;
+            canvas.height = scaledHeight + totalPadding + frameHeight;
+
+            // Draw background
+            const bgStyle = backgrounds[background];
+            
+            if (bgStyle === 'mesh-gradient') {
+                // Create beautiful mesh gradient manually
+                const meshColors = [
+                    { x: 0.2, y: 0.2, color: '#ff9a8b', radius: 0.4 },
+                    { x: 0.8, y: 0.1, color: '#4facfe', radius: 0.4 },
+                    { x: 0.1, y: 0.7, color: '#ffecd2', radius: 0.4 },
+                    { x: 0.7, y: 0.8, color: '#a18cd1', radius: 0.4 },
+                    { x: 0.5, y: 0.5, color: '#fbc2eb', radius: 0.3 }
+                ];
+                
+                meshColors.forEach(({ x, y, color, radius }) => {
+                    const grad = ctx.createRadialGradient(
+                        canvas.width * x, canvas.height * y, 0,
+                        canvas.width * x, canvas.height * y, canvas.width * radius
+                    );
+                    grad.addColorStop(0, color);
+                    grad.addColorStop(1, 'transparent');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                });
+            } else if (bgStyle.startsWith('linear')) {
+                const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                const match = bgStyle.match(/#[0-9a-f]{6}/gi);
+                if (match) {
+                    match.forEach((color, i) => {
+                        grad.addColorStop(i / (match.length - 1), color);
+                    });
+                }
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            } else {
+                ctx.fillStyle = bgStyle;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+
+            renderRestOfImage(scaledWidth, scaledHeight, frameHeight);
+        }
+
+        function renderRestOfImage(scaledWidth, scaledHeight, frameHeight) {
+            const windowY = padding + frameHeight;
+            
+            // Draw shadow
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+            ctx.shadowBlur = shadow;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = shadow / 2;
+
+            // Draw window frame
+            if (frameStyle !== 'none') {
+                ctx.fillStyle = frameStyle === 'macos' ? '#e5e5e5' : '#ffffff';
+                roundRect(ctx, padding, padding, scaledWidth, frameHeight + scaledHeight, borderRadius);
+                ctx.fill();
+
+                // Reset shadow
+                ctx.shadowColor = 'transparent';
+
+                // Draw controls
+                if (frameStyle === 'macos') {
+                    const buttonY = padding + 15;
+                    const buttonX = padding + 15;
+                    ['#ff5f57', '#febc2e', '#28c840'].forEach((color, i) => {
+                        ctx.fillStyle = color;
+                        ctx.beginPath();
+                        ctx.arc(buttonX + i * 20, buttonY, 6, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                } else if (frameStyle === 'windows') {
+                    const iconSize = 12;
+                    const iconY = padding + 14;
+                    const startX = padding + scaledWidth - 60;
+                    
+                    ctx.strokeStyle = '#666';
+                    ctx.lineWidth = 1.5;
+                    
+                    // Minimize
+                    ctx.beginPath();
+                    ctx.moveTo(startX, iconY + 6);
+                    ctx.lineTo(startX + iconSize, iconY + 6);
+                    ctx.stroke();
+                    
+                    // Maximize
+                    ctx.strokeRect(startX + 20, iconY, iconSize, iconSize);
+                    
+                    // Close
+                    ctx.beginPath();
+                    ctx.moveTo(startX + 40, iconY);
+                    ctx.lineTo(startX + 40 + iconSize, iconY + iconSize);
+                    ctx.moveTo(startX + 40 + iconSize, iconY);
+                    ctx.lineTo(startX + 40, iconY + iconSize);
+                    ctx.stroke();
+                }
+            } else {
+                ctx.fillStyle = '#ffffff';
+                roundRect(ctx, padding, padding, scaledWidth, scaledHeight, borderRadius);
+                ctx.fill();
+            }
+
+            // Reset shadow
+            ctx.shadowColor = 'transparent';
+
+            // Draw image
+            ctx.save();
+            ctx.beginPath();
+            if (frameStyle !== 'none') {
+                roundRect(ctx, padding, windowY, scaledWidth, scaledHeight, borderRadius, true);
+            } else {
+                roundRect(ctx, padding, padding, scaledWidth, scaledHeight, borderRadius, true);
+            }
+            ctx.clip();
+            ctx.drawImage(currentImage, padding, windowY, scaledWidth, scaledHeight);
+            ctx.restore();
+        }
+
+        // Helper function for rounded rectangles
+        function roundRect(ctx, x, y, width, height, radius, bottomOnly = false) {
+            if (typeof radius === 'number') {
+                radius = {tl: radius, tr: radius, br: radius, bl: radius};
+            } else {
+                radius = {tl: radius, tr: radius, br: radius, bl: radius};
+            }
+            
+            if (bottomOnly && frameStyle !== 'none') {
+                radius = {tl: 0, tr: 0, br: radius.br, bl: radius.bl};
+            }
+            
+            ctx.beginPath();
+            ctx.moveTo(x + radius.tl, y);
+            ctx.lineTo(x + width - radius.tr, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius.tr);
+            ctx.lineTo(x + width, y + height - radius.br);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius.br, y + height);
+            ctx.lineTo(x + radius.bl, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius.bl);
+            ctx.lineTo(x, y + radius.tl);
+            ctx.quadraticCurveTo(x, y, x + radius.tl, y);
+            ctx.closePath();
+        }
+    </script>
+</body>
+</html>
